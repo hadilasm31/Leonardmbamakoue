@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f6b43">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<title>Mbamakoue Connect</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Figtree:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/logo.css">
+<link rel="stylesheet" href="css/loader.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/ecran-large-bulletin.css">
+<link rel="stylesheet" href="css/ajouts.css">
+<link rel="stylesheet" href="css/print.css">
+</head>
+<body>
+
+<!-- Écran de chargement (logo qui zoome et se floute) : visible dès le premier affichage, masqué par js/core/loader.js -->
+<div id="mbload" class="mbload" role="status" aria-live="polite"><div class="mbload-logo" aria-hidden="true"></div><p class="mbload-msg">Chargement…</p><div class="mbload-bar" aria-hidden="true"></div></div>
+
+<div id="shell"></div>
+<div id="sheetwrap" hidden><div id="sheet" role="dialog" aria-modal="true"></div></div>
+<div id="toast" hidden></div>
+<!-- Zone remplie uniquement au moment d'imprimer (voir js/app.js et css/print.css) -->
+<div id="printzone" aria-hidden="true"></div>
+
+<script src="js/config.js"></script>
+<!-- Sans connexion Supabase, l'application n'affiche AUCUNE donnée fictive : elle demande de renseigner js/config.js.
+     (Le mode démonstration reste disponible seulement en ajoutant ?demo=1 à l'adresse, pour les essais.) -->
+<script>
+if (!window.MB_CLOUD && !/[?&]demo=1/.test(location.search)) {
+  window.stop();
+  document.body.innerHTML = '<div style="max-width:520px;margin:12vh auto;padding:24px;font:16px/1.5 system-ui,sans-serif;color:#1d2b21"><h1 style="font-size:22px;margin:0 0 10px">Supabase n’est pas configuré</h1><p>Ouvrez le fichier <b>js/config.js</b> et renseignez <b>supabaseUrl</b> et <b>supabaseAnonKey</b> (Supabase &gt; Project Settings &gt; API), puis rechargez la page.</p><p>Toutes les données (classes, salles, matières, élèves, comptes…) sont stockées dans votre base Supabase : aucune donnée fictive n’est incluse.</p></div>';
+}
+</script>
+<script src="js/core/loader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="js/core/app.js"></script>
+<script src="js/lib/qr-sha256.js"></script>
+<script src="js/features/progression-export.js"></script>
+<script src="js/features/fichiers.js"></script>
+<script src="js/features/cahier-inscriptions.js"></script>
+<script src="js/features/notes-absences.js"></script>
+<script src="js/features/documents-qr-pdf.js"></script>
+<script src="js/features/pilotage-direction.js"></script>
+<script src="js/features/import-masse.js"></script>
+<script src="js/features/demandes.js"></script>
+<script src="js/features/filtres-listes.js"></script>
+<script src="js/features/tableaux-de-bord.js"></script>
+<script src="js/features/emplois-du-temps.js"></script>
+<script src="js/features/donnees-de-test.js"></script>
+<script src="js/cloud/mapping.js"></script>
+<script src="js/cloud/client.js"></script>
+<script src="js/cloud/storage.js"></script>
+<script src="js/cloud/accounts.js"></script>
+<script src="js/cloud/structure.js"></script>
+<script src="js/cloud/messages.js"></script>
+<script src="js/cloud/guards.js"></script>
+</body>
+</html>
